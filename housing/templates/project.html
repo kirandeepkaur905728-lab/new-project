@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing Price Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+
+body{
+font-family:sans-serif;
+margin:0;
+padding:0;
+}
+
+header{
+background-color:#f0f0f0;
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-size:2em;
+}
+
+main{
+padding:20px;
+width:50%;
+margin:0 auto;
+}
+
+section{
+margin-bottom:20px;
+}
+
+.description{
+text-align:center;
+}
+
+.form-container{
+border:1px solid #ddd;
+padding:20px;
+border-radius:5px;
+}
+
+.form-container label{
+display:block;
+margin-bottom:5px;
+}
+
+.form-container input{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:3px;
+margin-bottom:15px;
+}
+
+.form-container button{
+background-color:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.form-container button:hover{
+background-color:#3e8e41;
+}
+
+.Prediction{
+width:100vw;
+display:flex;
+justify-content:center;
+}
+
+</style>
+
+<body>
+
+<header>
+<h1>Housing Price Prediction</h1>
+</header>
+
+<main>
+
+<section class="description">
+<h2>Welcome to the Housing Price Prediction Tool</h2>
+<p>This system predicts house prices based on housing features such as income level, house age, rooms, population, and location.</p>
+</section>
+
+<section class="form-container">
+
+<h3>Enter Housing Details</h3>
+
+<form action="{{ url_for('predict') }}" method="post">
+
+<label>Median Income</label>
+<input type="text" name="MedInc" required>
+
+<label>House Age</label>
+<input type="text" name="HouseAge" required>
+
+<label>Average Rooms</label>
+<input type="text" name="AveRooms" required>
+
+<label>Average Bedrooms</label>
+<input type="text" name="AveBedrms" required>
+
+<label>Population</label>
+<input type="text" name="Population" required>
+
+<label>Average Occupancy</label>
+<input type="text" name="AveOccup" required>
+
+<label>Latitude</label>
+<input type="text" name="Latitude" required>
+
+<label>Longitude</label>
+<input type="text" name="Longitude" required>
+
+<button type="submit">Predict House Price</button>
+
+</form>
+
+</section>
+
+</main>
+
+<div class="Prediction">
+
+<h2>Predicted House Price : {{ prediction }}</h2>
+
+</div>
+
+<footer>
+
+</footer>
+
+</body>
+</html>

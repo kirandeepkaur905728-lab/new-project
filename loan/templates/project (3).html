@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Approval Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+
+body{
+font-family:sans-serif;
+margin:0;
+padding:0;
+}
+
+header{
+background-color:#f0f0f0;
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-size:2em;
+}
+
+main{
+padding:20px;
+width:50%;
+margin:0 auto;
+}
+
+section{
+margin-bottom:20px;
+}
+
+.description{
+text-align:center;
+}
+
+.form-container{
+border:1px solid #ddd;
+padding:20px;
+border-radius:5px;
+}
+
+.form-container label{
+display:block;
+margin-bottom:5px;
+}
+
+.form-container input,
+.form-container select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:3px;
+margin-bottom:15px;
+}
+
+.form-container button{
+background-color:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.form-container button:hover{
+background-color:#3e8e41;
+}
+
+.Prediction{
+width:100vw;
+display:flex;
+justify-content:center;
+}
+
+</style>
+
+<body>
+
+<header>
+<h1>Loan Approval Prediction</h1>
+</header>
+
+<main>
+
+<section class="description">
+<h2>Welcome to the Loan Prediction Tool</h2>
+<p>This system predicts whether a loan will be approved based on applicant details.</p>
+</section>
+
+<section class="form-container">
+
+<h3>Enter Applicant Details</h3>
+
+<form action="{{ url_for('predict') }}" method="post">
+
+<label>Age</label>
+<input type="text" name="person_age" required>
+
+<label>Gender</label>
+<select name="person_gender">
+<option value="0">Male</option>
+<option value="1">Female</option>
+</select>
+
+<label>Education</label>
+<select name="person_education">
+<option value="0">High School</option>
+<option value="1">Bachelor</option>
+<option value="2">Master</option>
+<option value="3">PhD</option>
+</select>
+
+<label>Annual Income</label>
+<input type="text" name="person_income" required>
+
+<label>Employment Experience (years)</label>
+<input type="text" name="person_emp_exp" required>
+
+<label>Home Ownership</label>
+<select name="person_home_ownership">
+<option value="0">Rent</option>
+<option value="1">Own</option>
+<option value="2">Mortgage</option>
+<option value="3">Other</option>
+</select>
+
+<label>Loan Amount</label>
+<input type="text" name="loan_amnt" required>
+
+<label>Loan Intent</label>
+<select name="loan_intent">
+<option value="0">Personal</option>
+<option value="1">Education</option>
+<option value="2">Medical</option>
+<option value="3">Home Improvement</option>
+<option value="4">Business</option>
+</select>
+
+<label>Interest Rate</label>
+<input type="text" name="loan_int_rate" required>
+
+<label>Credit Score</label>
+<input type="text" name="credit_score" required>
+
+<label>Previous Loan Defaults</label>
+<select name="previous_loan_defaults_on_file">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<button type="submit">Predict Loan Status</button>
+
+</form>
+
+</section>
+
+</main>
+
+<div class="Prediction">
+
+<h2>Loan Status : {{ prediction }}</h2>
+
+</div>
+
+<footer>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop Price Prediction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+
+body{
+font-family:sans-serif;
+margin:0;
+padding:0;
+}
+
+header{
+background-color:#f0f0f0;
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-size:2em;
+}
+
+main{
+padding:20px;
+width:50%;
+margin:0 auto;
+}
+
+section{
+margin-bottom:20px;
+}
+
+.description{
+text-align:center;
+}
+
+.form-container{
+border:1px solid #ddd;
+padding:20px;
+border-radius:5px;
+}
+
+.form-container label{
+display:block;
+margin-bottom:5px;
+}
+
+.form-container input,
+.form-container select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:3px;
+margin-bottom:15px;
+}
+
+.form-container button{
+background-color:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.form-container button:hover{
+background-color:#3e8e41;
+}
+
+.Prediction{
+width:100vw;
+display:flex;
+justify-content:center;
+}
+
+</style>
+
+<body>
+
+<header>
+<h1>Laptop Price Prediction</h1>
+</header>
+
+<main>
+
+<section class="description">
+<h2>Welcome to the Laptop Price Prediction Tool</h2>
+<p>This system predicts the estimated price of a laptop based on its specifications.</p>
+</section>
+
+<section class="form-container">
+
+<h3>Enter Laptop Specifications</h3>
+
+<form action="{{ url_for('predict') }}" method="post">
+
+<label>Company</label>
+<select name="company">
+<option value="Dell">Dell</option>
+<option value="HP">HP</option>
+<option value="Lenovo">Lenovo</option>
+<option value="Asus">Asus</option>
+<option value="Apple">Apple</option>
+<option value="Acer">Acer</option>
+<option value="MSI">MSI</option>
+</select>
+
+<label>Laptop Type</label>
+<select name="typename">
+<option value="Notebook">Notebook</option>
+<option value="Gaming">Gaming</option>
+<option value="Ultrabook">Ultrabook</option>
+<option value="2 in 1 Convertible">2 in 1 Convertible</option>
+<option value="Workstation">Workstation</option>
+</select>
+
+<label>RAM (GB)</label>
+<input type="text" name="ram" required>
+
+<label>Weight (kg)</label>
+<input type="text" name="weight" required>
+
+<label>Touchscreen</label>
+<select name="touchscreen">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>IPS Panel</label>
+<select name="ips">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<label>Screen Size (inches)</label>
+<input type="text" name="screen_size" required>
+
+<label>Screen Resolution</label>
+<select name="resolution">
+<option value="1920x1080">1920x1080</option>
+<option value="1366x768">1366x768</option>
+<option value="2560x1600">2560x1600</option>
+<option value="3840x2160">3840x2160</option>
+</select>
+
+<label>CPU</label>
+<input type="text" name="cpu" required>
+
+<label>HDD (GB)</label>
+<input type="text" name="hdd" required>
+
+<label>SSD (GB)</label>
+<input type="text" name="ssd" required>
+
+<label>GPU</label>
+<input type="text" name="gpu" required>
+
+<label>Operating System</label>
+<select name="os">
+<option value="Windows">Windows</option>
+<option value="Mac">Mac</option>
+<option value="Linux">Linux</option>
+<option value="No OS">No OS</option>
+</select>
+
+<button type="submit">Predict Laptop Price</button>
+
+</form>
+
+</section>
+
+</main>
+
+<div class="Prediction">
+
+<h2>Predicted Laptop Price : ₹ {{ prediction }}</h2>
+
+</div>
+
+<footer>
+
+</footer>
+
+</body>
+</html>

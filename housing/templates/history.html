@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History - Housing Price Prediction</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<a class="navbar-brand" href="#">Housing Price Prediction</a>
+
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ml-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/project">Project</a>
+</li>
+
+<li class="nav-item active">
+<a class="nav-link" href="/history">History</a>
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+
+<!-- Page Content -->
+<div class="container mt-5">
+
+<h1 class="text-center mb-4">Housing Prediction History</h1>
+
+<p class="text-center">Below is the history of housing price predictions made using the machine learning model.</p>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="thead-dark">
+
+<tr>
+
+<th>Median Income</th>
+<th>House Age</th>
+<th>Average Rooms</th>
+<th>Average Bedrooms</th>
+<th>Population</th>
+<th>Average Occupancy</th>
+<th>Latitude</th>
+<th>Longitude</th>
+<th>Predicted Price</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for prediction in historical_data %}
+
+<tr>
+
+<td>{{ prediction[0] }}</td>
+<td>{{ prediction[1] }}</td>
+<td>{{ prediction[2] }}</td>
+<td>{{ prediction[3] }}</td>
+<td>{{ prediction[4] }}</td>
+<td>{{ prediction[5] }}</td>
+<td>{{ prediction[6] }}</td>
+<td>{{ prediction[7] }}</td>
+
+<td>
+<span class="badge badge-success">
+$ {{ prediction[8] }}
+</span>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% if not historical_data %}
+
+<div class="alert alert-info text-center">
+
+No prediction history available yet. Make some predictions to see them here!
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
